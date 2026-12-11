@@ -4,13 +4,10 @@ This is needed for beget.com shared web hosting, do not edit.
 import os
 import sys
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INTERP = os.path.join(BASE_DIR, ".venv", "bin", "python")
-
-if os.path.exists(INTERP) and sys.executable != INTERP:
-    os.execl(INTERP, INTERP, *sys.argv)
-
-sys.path.insert(0, BASE_DIR)
+site_user_root_dir = '/home/y/yktaer51/easycite.jfkerman.me/public_html'
+sys.path.insert(0, site_user_root_dir + '/easycite')
+sys.path.insert(1, site_user_root_dir + '/easycite/easycite')
+sys.path.insert(3, site_user_root_dir + '/venv/lib/python3.10/site-packages')
 
 from easycite import create_app
 
