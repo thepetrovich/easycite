@@ -94,7 +94,7 @@ def fetch_doi(query):
     """
     # clean up to get just the standard DOI string
     # remove "doi:" prefix or DOI URL if present
-    doi = REGEX_DOI.sub("", query.strip(), count=1)
+    doi = clean_doi(query)
 
     # ask CrossRef for the metadata in JSON format
     resp = http_get("https://api.crossref.org/works/" + quote(doi, safe="/"))

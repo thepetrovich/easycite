@@ -9,6 +9,7 @@ import re
 # regular expressions for matching DOIs, ISBNs, and URLs
 REGEX_DOI = re.compile(
     r"^(doi:\s*|https?://(dx\.)?doi\.org/)?10\.\d{4,}/\S+$", re.IGNORECASE)
+REGEX_DOI_PREFIX = re.compile(r"^(doi:\s*|https?://(dx\.)?doi\.org/)", re.IGNORECASE)
 # ISBN-10 or ISBN-13 with optional "ISBN" prefix
 REGEX_ISBN = re.compile(r"(97[89])?\d{9}[\dXx]")
 # URL starting with http:// or https://
@@ -27,7 +28,7 @@ def clean_doi(doi):
     or "http://dx.doi.org/" prefixes, and stripping whitespace.
     """
     doi = doi.strip()
-    doi = REGEX_DOI.sub("", doi)
+    doi = REGEX_DOI_PREFIX.sub("", doi)
 
     return doi
 
@@ -39,7 +40,9 @@ def doi_link(value):
     value = value.strip()
     if not value:
         return ""
-    doi = REGEX_DOI.sub("", value)
+    if not REGEX_DOI.match(value):
+        return value
+    doi = clean_doi(value)
 
     return f"https://doi.org/{doi}"
 
