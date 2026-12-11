@@ -24,6 +24,15 @@ See the demo: https://easycite.jfkerman.me/
 4. `passenger_wsgi.py` re-executes itself with `.venv/bin/python`. Tables are created on first start automatically.
 5. Restart: `touch tmp/restart.txt`.
 
+## Warning about .htaccess
+Beget deploy tool in its infinite wisdom places everything in public_html, and does not set up .htaccess for you. Add this if you don't want to leak all your credentials:
+
+```
+RewriteEngine On
+RewriteRule ^(easycite|venv)(/|$) - [F,L]
+RewriteRule \.(py|pyc|db|cfg|ini)$ - [F,L]
+```
+
 ## Layout
 
 - `easycite/models.py` - users and references, form parsing
