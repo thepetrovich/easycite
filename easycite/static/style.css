@@ -1,0 +1,105 @@
+:root {
+  --bs-primary: #861a05;
+  --bs-primary-rgb: 134, 26, 5;
+  --bs-primary-text-emphasis: #5a1103;
+  --bs-primary-bg-subtle: #f3d9d4;
+  --bs-primary-border-subtle: #d9a196;
+  --bs-secondary: #ffb200;
+  --bs-secondary-rgb: 255, 178, 0;
+  --bs-link-color: #861a05;
+  --bs-link-color-rgb: 134, 26, 5;
+  --bs-link-hover-color: #5a1103;
+  --bs-link-hover-color-rgb: 90, 17, 3;
+}
+
+.btn-primary {
+  --bs-btn-bg: #861a05;
+  --bs-btn-border-color: #861a05;
+  --bs-btn-hover-bg: #6e1504;
+  --bs-btn-hover-border-color: #6e1504;
+  --bs-btn-active-bg: #5a1103;
+  --bs-btn-active-border-color: #5a1103;
+  --bs-btn-disabled-bg: #861a05;
+  --bs-btn-disabled-border-color: #861a05;
+  --bs-btn-focus-shadow-rgb: 134, 26, 5;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #861a05;
+  --bs-btn-border-color: #861a05;
+  --bs-btn-hover-bg: #861a05;
+  --bs-btn-hover-border-color: #861a05;
+  --bs-btn-active-bg: #5a1103;
+  --bs-btn-active-border-color: #5a1103;
+  --bs-btn-disabled-color: #861a05;
+  --bs-btn-disabled-border-color: #861a05;
+  --bs-btn-focus-shadow-rgb: 134, 26, 5;
+}
+
+.btn-secondary {
+  --bs-btn-color: #212529;
+  --bs-btn-bg: #ffb200;
+  --bs-btn-border-color: #ffb200;
+  --bs-btn-hover-color: #212529;
+  --bs-btn-hover-bg: #e6a000;
+  --bs-btn-hover-border-color: #e6a000;
+  --bs-btn-active-color: #212529;
+  --bs-btn-active-bg: #cc8e00;
+  --bs-btn-active-border-color: #cc8e00;
+  --bs-btn-focus-shadow-rgb: 255, 178, 0;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #212529;
+  --bs-btn-border-color: #ffb200;
+  --bs-btn-hover-color: #212529;
+  --bs-btn-hover-bg: #ffb200;
+  --bs-btn-hover-border-color: #ffb200;
+  --bs-btn-active-color: #212529;
+  --bs-btn-active-bg: #e6a000;
+  --bs-btn-active-border-color: #e6a000;
+  --bs-btn-disabled-color: #6c757d;
+  --bs-btn-focus-shadow-rgb: 255, 178, 0;
+}
+
+.text-bg-secondary {
+  color: #212529 !important;
+  background-color: #ffb200 !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #c4705f;
+  box-shadow: 0 0 0 0.25rem rgba(134, 26, 5, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: #861a05;
+  border-color: #861a05;
+}
+
+.navbar {
+  --bs-navbar-brand-color: #861a05;
+  --bs-navbar-brand-hover-color: #5a1103;
+  border-top: 4px solid #861a05;
+}
+
+.nav-tabs .nav-link.active {
+  border-top: 3px solid #ffb200;
+}
+
+.citation, .paper {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.citation {
+  padding-left: 2em;
+  text-indent: -2em;
+  overflow-wrap: anywhere;
+}
+
+.auth-box {
+  max-width: 380px;
+}

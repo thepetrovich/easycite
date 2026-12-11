@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% set endpoint = 'main.edit_reference' if ref else 'main.new_reference' %}
+{% set url_args = {'ref_id': ref.id} if ref else {} %}
+{% block title %}{{ 'Edit reference' if ref else 'Add reference' }}{% endblock %}
+{% block content %}
+    <h1 class="h3 mb-3">{{ 'Edit reference' if ref else 'Add reference' }}</h1>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form class="card card-body bg-body-tertiary mb-4"
+                  method="get"
+                  action="{{ url_for(endpoint, **url_args) }}">
+                <label class="form-label fw-semibold" for="lookup">Auto-fill from DOI, ISBN or web address</label>
+                <div class="input-group">
+                    <input class="form-control"
+                           id="lookup"
+                           name="lookup"
+                           value="{{ lookup_query }}"
+                           placeholder="10.1234/abcd, 978-0-13-468599-1 or https://...">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i class="bi bi-cloud-download"></i> Fetch
+                    </button>
+                </div>
+                <div class="form-text">
+                    Fetching populates the fields below and discards any existing values. Verify before saving.
+                </div>
+            </form>
+            <ul class="nav nav-tabs mb-3">
+                {% for key, name in ITEM_TYPES.items() %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if key == data.item_type }}"
+                           href="{{ url_for(endpoint, type=key, **url_args) }}">{{ name }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% for error in errors %}<div class="alert alert-danger py-2">{{ error }}</div>{% endfor %}
+            <form method="post" action="{{ url_for(endpoint, **url_args) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="item_type" value="{{ data.item_type }}">
+                <div class="mb-3">
+                    <label class="form-label" for="authors">Authors</label>
+                    <textarea class="form-control font-monospace"
+                              id="authors"
+                              name="authors"
+                              rows="3"
+                              placeholder="Smith, John&#10;Doe, Jane A.">{{ data.authors | join('\n') }}</textarea>
+                    <div class="form-text">One per line as "Last, First", line without a comma is treated as an organization.</div>
+                </div>
+                <div class="row g-3">
+                    {% for field in TYPE_FIELDS[data.item_type] %}
+                        {% set wide = field in ('title', 'journal_name', 'publisher', 'site_name', 'doi_url') %}
+                        <div class="{{ 'col-12' if wide else 'col-6 col-md-4' }}">
+                            <label class="form-label" for="{{ field }}">
+                                {{ FIELD_LABELS[field] }}
+                                {% if field == 'title' %}<span class="text-danger">*</span>{% endif %}
+                            </label>
+                            {% if field == 'title' %}
+                                <textarea class="form-control" id="title" name="title" rows="2" required>{{ data.title }}</textarea>
+                            {% elif field == 'accessed' %}
+                                <input class="form-control"
+                                       id="accessed"
+                                       name="accessed"
+                                       type="date"
+                                       value="{{ data.accessed.isoformat() if data.accessed else '' }}">
+                            {% else %}
+                                <input class="form-control"
+                                       id="{{ field }}"
+                                       name="{{ field }}"
+                                       value="{{ data[field] }}"
+                                       {% if field == 'year' %}placeholder="2024"{% elif field == 'pages' %}placeholder="45-58"{% elif field == 'edition' %}placeholder="2"{% elif field == 'doi_url' %}placeholder="10.1234/abcd or https://..."{% endif %}>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="form-text mt-2">
+                    APA preserves the case of titles as you type them, so use sentence case. MLA converts titles to title case automatically.
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-check-lg"></i> Save
+                    </button>
+                    {% if not ref %}
+                        <button class="btn btn-outline-primary" type="submit" name="again" value="1">Save and add another</button>
+                    {% endif %}
+                    <a class="btn btn-outline-secondary"
+                       href="{{ url_for('main.library') }}">Cancel</a>
+                </div>
+            </form>
+            {% if ref %}
+                <form method="post"
+                      action="{{ url_for('main.delete_reference', ref_id=ref.id) }}"
+                      class="mt-4 pt-3 border-top">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-outline-danger btn-sm"
+                            type="submit"
+                            data-confirm="Delete this reference?">
+                        <i class="bi bi-trash"></i> Delete reference
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+        <div class="col-lg-5">
+            <h2 class="h6 text-uppercase text-body-secondary">Preview</h2>
+            {% if previews %}
+                {% for style, citation in previews.items() %}
+                    <div class="card mb-3">
+                        <div class="card-header small d-flex justify-content-between align-items-center">
+                            {{ STYLES[style] }}
+                            <button type="button"
+                                    class="btn btn-sm btn-link p-0"
+                                    data-copy="#preview-{{ style }}"
+                                    title="Copy">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <p class="citation mb-0" id="preview-{{ style }}">{{ citation.html() }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+                <p class="small text-body-secondary">Save the reference to update the preview.</p>
+            {% else %}
+                <p class="text-body-secondary">Fill in the required fields and save the reference to see the formatted citation.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

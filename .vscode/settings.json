@@ -1,0 +1,6 @@
+{
+    "editor.insertSpaces": false,
+    "prettier.printWidth": 120,
+    "prettier.useTabs": true,
+    "prettier.tabWidth": 4
+}

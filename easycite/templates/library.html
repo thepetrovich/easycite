@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}My library{% endblock %}
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 mb-0">
+            My library <span class="badge text-bg-secondary fw-normal">{{ total }}</span>
+        </h1>
+        <div class="d-flex gap-2">
+            <div class="btn-group" role="group" aria-label="Citation style">
+                {% for key, name in STYLES.items() %}
+                    <a class="btn btn-sm {{ 'btn-dark' if key == style else 'btn-outline-dark' }}"
+                       href="{{ url_for('main.library', style=key, q=q or None, type=item_type or None, sort=sort) }}">{{ name }}</a>
+                {% endfor %}
+            </div>
+            <a class="btn btn-primary btn-sm"
+               href="{{ url_for('main.new_reference') }}"><i class="bi bi-plus-lg"></i> Add reference</a>
+        </div>
+    </div>
+    <form class="row g-2 mb-3" method="get">
+        <div class="col-md-6">
+            <input class="form-control"
+                   type="search"
+                   name="q"
+                   value="{{ q }}"
+                   placeholder="Search title, author, journal, publisher, year">
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" name="type" aria-label="Type">
+                <option value="">All types</option>
+                {% for key, name in ITEM_TYPES.items() %}
+                    <option value="{{ key }}" {{ 'selected' if key == item_type }}>{{ name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" name="sort" aria-label="Sort by">
+                {% for key, name in sorts.items() %}
+                    <option value="{{ key }}" {{ 'selected' if key == sort }}>Sort: {{ name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-outline-primary" type="submit">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </form>
+    {% if rows %}
+        <form method="post" action="{{ url_for('main.selected_action') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="style" value="{{ style }}">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <div class="form-check me-2">
+                    <input class="form-check-input" type="checkbox" id="select-all">
+                    <label class="form-check-label" for="select-all">Select all</label>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" name="action" value="view">
+                    <i class="bi bi-list-ol"></i> Reference list
+                </button>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-secondary" name="action" value="txt">.txt</button>
+                    <button class="btn btn-sm btn-outline-secondary" name="action" value="html">.html</button>
+                    <button class="btn btn-sm btn-outline-secondary" name="action" value="bib">.bib</button>
+                </div>
+                <button class="btn btn-sm btn-outline-danger ms-auto"
+                        name="action"
+                        value="delete"
+                        data-confirm="Delete the selected references?">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </div>
+            <ul class="list-group">
+                {% for ref, citation in rows %}
+                    <li class="list-group-item d-flex gap-3 align-items-start">
+                        <input class="form-check-input mt-1 flex-shrink-0"
+                               type="checkbox"
+                               name="ids"
+                               value="{{ ref.id }}"
+                               aria-label="Select">
+                        <div class="flex-grow-1">
+                            <p class="citation mb-1" id="cite-{{ ref.id }}">{{ citation.html() }}</p>
+                            <span class="badge text-bg-light border">{{ ITEM_TYPES[ref.item_type] }}</span>
+                        </div>
+                        <div class="btn-group btn-group-sm flex-shrink-0">
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-copy="#cite-{{ ref.id }}"
+                                    title="Copy">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                            <a class="btn btn-outline-secondary"
+                               href="{{ url_for('main.edit_reference', ref_id=ref.id) }}"
+                               title="Edit"><i class="bi bi-pencil"></i></a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </form>
+    {% elif total %}
+        <p class="text-body-secondary">
+            Nothing found. <a href="{{ url_for('main.library') }}">Show all references</a>
+        </p>
+    {% else %}
+        <div class="text-center py-5 text-body-secondary">
+            <p class="fs-5">Your library is empty.</p>
+            <a class="btn btn-primary" href="{{ url_for('main.new_reference') }}">Add your first reference</a>
+        </div>
+    {% endif %}
+{% endblock %}

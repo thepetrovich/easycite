@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+    <div class="row align-items-center py-4 g-5">
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-semibold">Citations without the busywork</h1>
+            <p class="lead text-body-secondary">
+                EasyCite keeps your references in one place and formats them in APA 7th or MLA 9th.
+                Paste a DOI, an ISBN or a link and the details are fetched auto-magically.
+            </p>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Create an account</a>
+                <a class="btn btn-outline-secondary btn-lg"
+                   href="{{ url_for('auth.login') }}">Log in</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            {% for style, citation in samples.items() %}
+                <div class="card mb-3">
+                    <div class="card-header small text-body-secondary">{{ STYLES[style] }}</div>
+                    <div class="card-body">
+                        <p class="citation mb-0">{{ citation.html() }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row g-4 py-4">
+        <div class="col-md-3">
+            <h5>
+                <i class="bi bi-magic"></i> One-click formatting
+            </h5>
+            <p class="text-body-secondary">
+                Switch between APA and MLA at any time. All the annoying formatting rules are handled for you.
+            </p>
+        </div>
+        <div class="col-md-3">
+            <h5>
+                <i class="bi bi-collection"></i> Personal library
+            </h5>
+            <p class="text-body-secondary">Store journal articles, books and websites. Search, filter and edit them later.</p>
+        </div>
+        <div class="col-md-3">
+            <h5>
+                <i class="bi bi-download"></i> Batch export
+            </h5>
+            <p class="text-body-secondary">Export a reference list as plain text, HTML or BibTeX for LaTeX.</p>
+        </div>
+        <div class="col-md-3">
+            <h5>
+                <i class="bi bi-search"></i> DOI auto-fetch
+            </h5>
+            <p class="text-body-secondary">Look up metadata from CrossRef, Open Library or the web page itself.</p>
+        </div>
+    </div>
+    <div class="row g-4 py-4 border-top">
+        <div class="col-lg-7">
+            <h2 class="h4 mb-1">Team</h2>
+            <p class="text-body-secondary mb-3">Final project for Python程式設計 (DATA5006-03), National Taiwan University</p>
+            <div class="row row-cols-1 row-cols-sm-2 g-3">
+                {% for name, dept in [
+                    ('江俐音', 'Dept. of Library and Information Science'),
+                    ('Herald Kam G. Hernando', 'Dept. of Biomechatronics Engineering'),
+                    ('周家禾', 'Dept. of Physics'),
+                    ('Andrei Petrov', 'Dept. of Civil Engineering'),
+                    ('Edzio Evan', 'Dept. of Civil Engineering'),
+                    ('Mohammed idries Tanouti', 'Dept. of Civil Engineering'),
+                    ] %}
+                    <div class="col">
+                        <div class="border-start border-3 border-secondary ps-3">
+                            <div class="fw-semibold">{{ name }}</div>
+                            <div class="small text-body-secondary">{{ dept }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <h2 class="h4 mb-3">Tech stack</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Backend</dt>
+                <dd class="col-sm-8">
+                    Python, Flask, Flask-Login
+                </dd>
+                <dt class="col-sm-4">Templates</dt>
+                <dd class="col-sm-8">
+                    Jinja2, Bootstrap 5
+                </dd>
+                <dt class="col-sm-4">Database</dt>
+                <dd class="col-sm-8">
+                    SQLAlchemy ORM, MySQL (SQLite for development)
+                </dd>
+                <dt class="col-sm-4">Metadata</dt>
+                <dd class="col-sm-8">
+                    Requests, BeautifulSoup4, CrossRef API, Open Library API
+                </dd>
+                <dt class="col-sm-4">Export</dt>
+                <dd class="col-sm-8">
+                    bibtexparser (BibTeX), plain text, HTML
+                </dd>
+                <dt class="col-sm-4">Testing</dt>
+                <dd class="col-sm-8">
+                    "Pray this works" (TM)
+                </dd>
+            </dl>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,4 @@
+SECRET_KEY = "change-me"
+SQLALCHEMY_DATABASE_URI = "mysql+pymysql://USER:PASSWORD@localhost/DBNAME?charset=utf8mb4"
+SESSION_COOKIE_SECURE = True
+REMEMBER_COOKIE_SECURE = True

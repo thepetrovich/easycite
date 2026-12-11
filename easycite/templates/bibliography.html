@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <a href="{{ url_for('main.library') }}"><i class="bi bi-arrow-left"></i> Back to library</a>
+        <form method="post"
+              action="{{ url_for('main.selected_action') }}"
+              class="d-flex flex-wrap gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% for id in ids %}<input type="hidden" name="ids" value="{{ id }}">{% endfor %}
+            <div class="btn-group">
+                {% for key, name in STYLES.items() %}
+                    <button class="btn btn-sm {{ 'btn-dark' if key == style else 'btn-outline-dark' }}"
+                            name="style"
+                            value="{{ key }}">{{ name }}</button>
+                {% endfor %}
+            </div>
+            <input type="hidden" name="action" value="view">
+            <button type="button"
+                    class="btn btn-sm btn-primary"
+                    data-copy="#bibliography">
+                <i class="bi bi-clipboard"></i> Copy all
+            </button>
+        </form>
+    </div>
+    <div class="card">
+        <div class="card-body px-md-5 py-4" id="bibliography">
+            <h2 class="h5 text-center mb-4 paper">{{ heading }}</h2>
+            {% for citation in citations %}<p class="citation">{{ citation.html() }}</p>{% endfor %}
+        </div>
+    </div>
+{% endblock %}
